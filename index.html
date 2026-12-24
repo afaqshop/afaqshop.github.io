@@ -947,7 +947,7 @@ try{
 }catch(e){}
 
 // ===== فحص تحديث من السيرفر: كل فتحة بيفحص، وإذا في نسخة أجدد بيحدّث لحاله بدون مسح تخزين =====
-function doAppUpdate(srv){/* لا تلغِ تسجيل الـ Service Worker - بيمسح تسجيل الإشعارات */if('caches' in window){caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k)})});}if(location.protocol==="file:"||/localhost|127\.0\.0\.1/.test(location.hostname)||location.pathname.indexOf("/storage/")>=0){location.replace("https://afaqshop.web.app/?v="+encodeURIComponent(srv||"")+"&t="+Date.now());return;}var u=location.href.split('?')[0].split('#')[0]+'?v='+encodeURIComponent(srv)+'&t='+Date.now();location.replace(u);}
+function doAppUpdate(srv){/* لا تلغِ تسجيل الـ Service Worker - بيمسح تسجيل الإشعارات */if('caches' in window){caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k)})});}if(location.protocol==="file:"||/localhost|127\.0\.0\.1/.test(location.hostname)||location.pathname.indexOf("/storage/")>=0){location.replace("https://maktoob2008-ux.github.io/afaqshop-web/?v="+encodeURIComponent(srv||"")+"&t="+Date.now());return;}var u=location.href.split('?')[0].split('#')[0]+'?v='+encodeURIComponent(srv)+'&t='+Date.now();location.replace(u);}
 function checkRemoteVersion(){if(state.loqmaDrawer)return;if(window._afaqNet===false)return;
   fetch(DB+"/appVersion.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
     var srv=d&&d.v;if(!srv||srv===AFAQ_BUILD)return;
