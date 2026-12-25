@@ -931,7 +931,7 @@ function _afaqAuthFetch(self,a){
 }
 try{if(_afaqF)window.fetch=function(){var u=arguments[0];var _self=this,_args=arguments;var _call=_afaqNeedsAuth(_args)?function(){return _afaqAuthFetch(_self,_args)}:function(){return _afaqF.apply(_self,_args)};return _call().then(function(r){window._afaqNet=true;window._afaqNetAt=Date.now();return r},function(e){try{if(String((u&&u.url)||u).indexOf("firebaseio.com")>=0&&navigator.onLine===false)window._afaqNet=false}catch(_){}throw e})}}catch(e){}
 window._afaqT0=window._afaqT0||Date.now();
-var AFAQ_BUILD="2026-12-25-v202";
+var AFAQ_BUILD="2026-12-25-v203";
 // ===== إجبار تحديث النسخة: امسح كاش Service Worker القديم =====
 try{
   var _storedBuild = localStorage.getItem('afaq_build');
@@ -3195,7 +3195,7 @@ setInterval(function(){try{if(!state.admin||document.hidden)return;var sheet=!!d
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')onlineHeartbeat()});
 window.addEventListener('beforeunload',function(){try{if(_onlineId)fetch((typeof DB!=='undefined'?DB:'https://faoateer-459c3-default-rtdb.firebaseio.com')+'/online_users/'+encodeURIComponent(_onlineId)+'.json',{method:'DELETE',keepalive:true});}catch(e){}});
 
-initFontControl();loadLocal();try{afApplyHours()}catch(e){}try{afImgInit()}catch(e){}if(location.hash==="#admin"||location.search.indexOf("admin")>=0)state.tab="admin";render();if(!state.shop&&!state.driver&&!state.admin&&!state.seller&&state.tab!=="admin")openLoginPopup();try{var _sq=localStorage.getItem('afaq_home_search');if(_sq&&_sq.indexOf('@')<0)state.homeSearch=_sq;else localStorage.removeItem('afaq_home_search');}catch(e){}
+initFontControl();loadLocal();try{afApplyHours()}catch(e){}try{afImgInit()}catch(e){}var _ht=location.hash.replace("#","");if(["crafts","market","shops","taxi","transport","track","admin"].indexOf(_ht)>=0)state.tab=_ht;else if(location.search.indexOf("admin")>=0)state.tab="admin";render();if(!state.shop&&!state.driver&&!state.admin&&!state.seller&&["admin","crafts","market","shops","taxi","transport"].indexOf(state.tab)<0)openLoginPopup();try{var _sq=localStorage.getItem('afaq_home_search');if(_sq&&_sq.indexOf('@')<0)state.homeSearch=_sq;else localStorage.removeItem('afaq_home_search');}catch(e){}
 if((state.shops||[]).length){syncOrdersOnly();setTimeout(syncFromDB,1500)}else{syncFromDB()}setInterval(syncCatalogOnly,600000);startSearchPlaceholderRotate();startOrdersStream();setTimeout(function(){mNotifSync();setInterval(mNotifSync,300000)},1500);
 setTimeout(function(){try{if(state.shop)nativeReg('shop',state.shop.id,state.shop.name);else if(state.driver)nativeReg('driver',state.driver.id,state.driver.name);else if(state.admin)nativeReg('admin',state.admin.name,state.admin.name)}catch(e){}},2500);
 
