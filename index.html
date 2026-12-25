@@ -931,7 +931,7 @@ function _afaqAuthFetch(self,a){
 }
 try{if(_afaqF)window.fetch=function(){var u=arguments[0];var _self=this,_args=arguments;var _call=_afaqNeedsAuth(_args)?function(){return _afaqAuthFetch(_self,_args)}:function(){return _afaqF.apply(_self,_args)};return _call().then(function(r){window._afaqNet=true;window._afaqNetAt=Date.now();return r},function(e){try{if(String((u&&u.url)||u).indexOf("firebaseio.com")>=0&&navigator.onLine===false)window._afaqNet=false}catch(_){}throw e})}}catch(e){}
 window._afaqT0=window._afaqT0||Date.now();
-var AFAQ_BUILD="2026-12-19-v197";
+var AFAQ_BUILD="2026-12-25-v198";
 // ===== إجبار تحديث النسخة: امسح كاش Service Worker القديم =====
 try{
   var _storedBuild = localStorage.getItem('afaq_build');
