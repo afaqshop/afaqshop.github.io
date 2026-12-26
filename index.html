@@ -931,7 +931,7 @@ function _afaqAuthFetch(self,a){
 }
 try{if(_afaqF)window.fetch=function(){var u=arguments[0];var _self=this,_args=arguments;var _call=_afaqNeedsAuth(_args)?function(){return _afaqAuthFetch(_self,_args)}:function(){return _afaqF.apply(_self,_args)};return _call().then(function(r){window._afaqNet=true;window._afaqNetAt=Date.now();return r},function(e){try{if(String((u&&u.url)||u).indexOf("firebaseio.com")>=0&&navigator.onLine===false)window._afaqNet=false}catch(_){}throw e})}}catch(e){}
 window._afaqT0=window._afaqT0||Date.now();
-var AFAQ_BUILD="2026-12-26-v219";
+var AFAQ_BUILD="2026-12-26-v220";
 // ===== إجبار تحديث النسخة: امسح كاش Service Worker القديم =====
 try{
   var _storedBuild = localStorage.getItem('afaq_build');
@@ -2050,7 +2050,7 @@ function auditHTML(){
 }
 function auditSaveLocal(){try{localStorage.setItem("afaq_audit",JSON.stringify(auditLog.slice(0,300)))}catch(e){}}
 function auditDelOne(idx){var e=auditLog[idx];if(!e)return;ask('بدك تحذف هاد السطر من السجل؟',async function(){auditLog.splice(idx,1);auditSaveLocal();try{var qs=await adminQS();await fetch(DB+'/auditLog/a'+e.at+'.json'+qs,{method:'DELETE'}).catch(function(){})}catch(e2){}msg('تم حذف السطر 🗑️');render();},{title:'حذف سطر',icon:'🗑️',okText:'نعم، احذف',cancelText:'إلغاء'});}
-function auditDelAll(){if(!auditLog.length){msg('السجل فاضي أصلاً');return}var n=auditLog.length;ask('رح تحذف كل السجل ('+n+' فعل) نهائياً من الجهاز ومن السيرفر. متأكد؟',function(){ask('هاد الإجراء ما بيرجع - كل سجل المحاسبة رح ينمسح. اكبس موافقة للمسح.',async function(){auditLog=[];auditSaveLocal();try{var qs=await adminQS();await fetch(DB+'/auditLog.json'+qs,{method:'DELETE'}).catch(function(){})}catch(e2){}msg('تم حذف كل السجل 🗑️ ✅');render();});},{title:'حذف كل السجل',icon:'🗑️',okText:'نعم، احذف الكل',cancelText:'إلغاء'});}
+function auditDelAll(){if(!auditLog.length){msg('السجل فاضي أصلاً');return}var n=auditLog.length;ask('رح تحذف كل السجل ('+n+' فعل) نهائياً من الجهاز ومن السيرفر. متأكد؟',function(){ask('هاد الإجراء ما بيرجع - كل سجل المحاسبة رح ينمسح. اكبس موافقة للمسح.',async function(){auditLog=[];auditSaveLocal();var _ok=false;try{var qs=await adminQS();var _r=await fetch(DB+'/auditLog.json'+qs,{method:'DELETE'});_ok=_r.ok}catch(e2){}msg(_ok?'تم حذف كل السجل 🗑️ ✅':'⚠️ انحذف من الجهاز بس السيرفر رفض الحذف - رح يرجع');render();});},{title:'حذف كل السجل',icon:'🗑️',okText:'نعم، احذف الكل',cancelText:'إلغاء'});}
 function setAuditFilterWho(v){setAuditFilter("who",v)}
 function setAuditFilterAct(v){setAuditFilter("act",v)}
 function setAuditFilterPeriod(v){setAuditFilter("period",v)}
