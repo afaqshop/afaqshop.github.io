@@ -74,7 +74,7 @@ self.addEventListener('pushsubscriptionchange', function(e) {
 });
 
 // ===== الكاش =====
-var CACHE = 'afaq-v25';
+var CACHE = 'afaq-v26';
 var CORE = ['/', 'index.html', 'manifest.json', 'icon-192.png', 'vendor/firebase-app-compat.js', 'vendor/firebase-messaging-compat.js', 'vendor/firebase-auth-compat.js'];
 var HTML_TIMEOUT = 2500;
 
@@ -104,7 +104,7 @@ self.addEventListener('fetch', function(e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('firebase-messaging-sw.js') >= 0) return;
-  var isHTML = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/' || url.pathname.endsWith('/');
+  var isHTML = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/' || url.pathname.endsWith('/') || url.pathname.endsWith('manifest.json');
   if (isHTML) {
     var fallback = function() {
       return caches.match(req, { ignoreSearch: true }).then(function(h) {
