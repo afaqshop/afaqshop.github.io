@@ -931,7 +931,7 @@ function _afaqAuthFetch(self,a){
 }
 try{if(_afaqF)window.fetch=function(){var u=arguments[0];var _self=this,_args=arguments;var _call=_afaqNeedsAuth(_args)?function(){return _afaqAuthFetch(_self,_args)}:function(){return _afaqF.apply(_self,_args)};return _call().then(function(r){window._afaqNet=true;window._afaqNetAt=Date.now();return r},function(e){try{if(String((u&&u.url)||u).indexOf("firebaseio.com")>=0&&navigator.onLine===false)window._afaqNet=false}catch(_){}throw e})}}catch(e){}
 window._afaqT0=window._afaqT0||Date.now();
-var AFAQ_BUILD="2026-12-26-v211";
+var AFAQ_BUILD="2026-12-26-v212";
 // ===== إجبار تحديث النسخة: امسح كاش Service Worker القديم =====
 try{
   var _storedBuild = localStorage.getItem('afaq_build');
@@ -1504,8 +1504,8 @@ async function syncFromDB(){if(document.hidden)return;window._fullAt=Date.now();
   if(R[5])state.drivers=_toList(R[5],"id");
   if(R[6])state.registrations=_toList(R[6],"id");
   if(R[7])state.sellers=_toList(R[7],"id");
-  if(Array.isArray(R[11])&&R[11].length)state.publicAdmins=R[11];
-  try{if(state.admin&&isMainAdmin(state.admin)&&(state.admins||[]).length>1){var _pn=[];(state.admins||[]).forEach(function(a){if(a.name&&a.name!=="المسؤول الرئيسي"&&_pn.indexOf(a.name)<0)_pn.push(a.name)});var _ph=_pn.join("|");if(localStorage.getItem("afaq_pub_admins")!==_ph){localStorage.setItem("afaq_pub_admins",_ph);fetch(DB+"/publicAdmins.json",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(_pn.map(function(n){return{name:n}}))}).catch(function(){})}}}catch(e){}
+  if(R[10]&&Array.isArray(R[10].adminNames)&&R[10].adminNames.length)state.publicAdmins=R[10].adminNames.map(function(n){return{name:n}});
+  try{if(state.admin&&isMainAdmin(state.admin)&&(state.admins||[]).length>1){var _pn=[];(state.admins||[]).forEach(function(a){if(a.name&&a.name!=="المسؤول الرئيسي"&&_pn.indexOf(a.name)<0)_pn.push(a.name)});var _ph=_pn.join("|");if(localStorage.getItem("afaq_pub_admins")!==_ph){localStorage.setItem("afaq_pub_admins",_ph);fetch(DB+"/appSettings.json",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({adminNames:_pn})}).catch(function(){})}}}catch(e){}
   if(R[8]){var arrA=_toList(R[8],null);if(arrA.length){state.admins=arrA;ensureMainAdmin()}}if(R[9])state.serviceStatus=R[9];applyServiceStatus();
  }catch(e){}finally{_syncBusy=false}
  saveLocal();try{checkNewOrders()}catch(e){}try{checkNewRegs()}catch(e){}try{afOffRefresh()}catch(e){}if(isOrdersView()&&!isTyping())render();updateAppBadge();
