@@ -931,7 +931,7 @@ function _afaqAuthFetch(self,a){
 }
 try{if(_afaqF)window.fetch=function(){var u=arguments[0];var _self=this,_args=arguments;var _call=_afaqNeedsAuth(_args)?function(){return _afaqAuthFetch(_self,_args)}:function(){return _afaqF.apply(_self,_args)};return _call().then(function(r){window._afaqNet=true;window._afaqNetAt=Date.now();return r},function(e){try{if(String((u&&u.url)||u).indexOf("firebaseio.com")>=0&&navigator.onLine===false)window._afaqNet=false}catch(_){}throw e})}}catch(e){}
 window._afaqT0=window._afaqT0||Date.now();
-var AFAQ_BUILD="2026-12-26-v218";
+var AFAQ_BUILD="2026-12-26-v219";
 // ===== إجبار تحديث النسخة: امسح كاش Service Worker القديم =====
 try{
   var _storedBuild = localStorage.getItem('afaq_build');
@@ -1061,7 +1061,7 @@ function visitorNoteTab(t){
 function visitorHeartbeat(keepalive){
   try{if(window._afaqVisitKey&&window._afaqVisitKey.indexOf(localDay()+"_")!==0&&!keepalive){trackVisitor();return}}catch(e){}
   var rl=visitorRoleInfo();
-  visitorPatch({last:Date.now(),secs:window._afaqSecs||0,page:state.tab||"customer",role:rl.role,acct:rl.acct,theme:state.theme||"",online:navigator.onLine!==false},keepalive);
+  visitorPatch({date:localDay(),dev:devId(),at:Date.now(),last:Date.now(),secs:window._afaqSecs||0,page:state.tab||"customer",role:rl.role,acct:rl.acct,theme:state.theme||"",online:navigator.onLine!==false},keepalive);
 }
 function visitorGeo(){
   function strip(o){if(window._afaqGpsDone){delete o.lat;delete o.lon}return o}
@@ -1174,7 +1174,7 @@ async function loadAdminStats(){
     if(_res[0]&&_res[0].__err!==undefined&&Object.keys(_res[0]).length===1){adminStatsCache.error="تعذّر قراءة بيانات الزوار من السيرفر (رمز "+_res[0].__err+"). تأكد من قواعد Firebase: قراءة المسار stats لازم تكون مسموحة للمسؤول.";return}
     var d={visits:_res[0]||{},followers:_res[1]||{},lifetimeDevices:_res[2]||{},deletedToday:{}};d.deletedToday[_today]=_res[3]||{};
     var vs=d.visits||{};
-    var all=Object.keys(vs).map(function(k){return vs[k]}).filter(function(v){return v&&v.at});
+    var all=Object.keys(vs).map(function(k){var v=vs[k];if(v&&typeof v==="object"){if(!v.date&&k.length>10)v.date=k.slice(0,10);if(!v.dev&&k.length>11)v.dev=k.slice(11)}return v}).filter(function(v){return v&&(v.at||v.last)});
     all.sort(function(a,b){return (b.last||b.at||0)-(a.last||a.at||0)});
     adminStatsCache.visitorsList=all.slice(0,1000);
     adminStatsCache.followers=Object.keys(d.followers||{}).length;
