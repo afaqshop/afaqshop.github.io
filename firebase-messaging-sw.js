@@ -74,9 +74,9 @@ self.addEventListener('pushsubscriptionchange', function(e) {
 });
 
 // ===== الكاش =====
-var CACHE = 'afaq-v24';
+var CACHE = 'afaq-v25';
 var CORE = ['/', 'index.html', 'manifest.json', 'icon-192.png', 'vendor/firebase-app-compat.js', 'vendor/firebase-messaging-compat.js', 'vendor/firebase-auth-compat.js'];
-var HTML_TIMEOUT = 0;
+var HTML_TIMEOUT = 2500;
 
 self.addEventListener('install', function(e) {
   e.waitUntil(
@@ -111,7 +111,7 @@ self.addEventListener('fetch', function(e) {
         return h || caches.match('index.html', { ignoreSearch: true });
       });
     };
-    var net = fetch(req).then(function(res) { if (cacheable(res)) putCache(req, res); return res; });
+    var net = fetch(req.url,{cache:'no-store',credentials:'same-origin'}).then(function(res) { if (cacheable(res)) putCache(req, res); return res; });
     e.waitUntil(net.catch(function(){}));
     var timer = new Promise(function(resolve) {
       setTimeout(function(){ fallback().then(function(h){ if(h) resolve(h); }); }, HTML_TIMEOUT);
