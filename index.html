@@ -931,7 +931,7 @@ function _afaqAuthFetch(self,a){
 }
 try{if(_afaqF)window.fetch=function(){var u=arguments[0];var _self=this,_args=arguments;var _call=_afaqNeedsAuth(_args)?function(){return _afaqAuthFetch(_self,_args)}:function(){return _afaqF.apply(_self,_args)};return _call().then(function(r){window._afaqNet=true;window._afaqNetAt=Date.now();return r},function(e){try{if(String((u&&u.url)||u).indexOf("firebaseio.com")>=0&&navigator.onLine===false)window._afaqNet=false}catch(_){}throw e})}}catch(e){}
 window._afaqT0=window._afaqT0||Date.now();
-var AFAQ_BUILD="2026-12-26-v217";
+var AFAQ_BUILD="2026-12-26-v218";
 // ===== إجبار تحديث النسخة: امسح كاش Service Worker القديم =====
 try{
   var _storedBuild = localStorage.getItem('afaq_build');
@@ -1490,7 +1490,8 @@ async function refreshLoginData(){var r=await Promise.all([_jget("/shops.json"),
 var _syncBusy=false,_syncAgain=false;
 /* ===== تنظيف: حذف المنتجات بدون قسم (للمسؤول الرئيسي) ===== */
 function purgeList(){return (state.products||[]).filter(function(p){return p&&pCatOf(p)==="منتجات أخرى"})}
-function purgeCardHTML(){try{if(!state.admin||!isMainAdmin(state.admin))return "";var n=purgeList().length;if(!n)return "";return '<div class="card"><h3>🗑️ تنظيف المنتجات</h3><p class="small">في <b>'+n+'</b> منتج بدون قسم (منتجات أخرى).</p><button class="btn" style="background:#dc2626" onclick="purgeProducts()">حذف '+n+' منتج نهائياً</button></div>'}catch(e){return ""}}
+function purgeCardHTML(){try{if(!state.admin||!isMainAdmin(state.admin))return "";var n=purgeList().length;if(!n)return "";return '<div class="card"><h3>🗑️ تنظيف المنتجات</h3><p class="small">في <b>'+n+'</b> منتج بدون قسم (منتجات أخرى): '+purgeList().map(function(p){return esc(p.name)+' ('+esc(p.shopName||"")+')'}).join("، ")+'</p><button class="btn" onclick="purgeSetCat(\'وجبات سريعة\')">تعيين قسم: وجبات سريعة</button><button class="btn" style="background:#dc2626" onclick="purgeProducts()">حذف '+n+' منتج نهائياً</button></div>'}catch(e){return ""}}
+async function purgeSetCat(cat){var l=purgeList();if(!l.length)return;if(!afaqNeedOnline())return;var qs="";try{qs=await adminQS()}catch(e){}var ok=0,fail=0;for(var i=0;i<l.length;i++){try{var r=await fetch(DB+"/products/"+encodeURIComponent(l[i].id)+".json"+qs,{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({cat:cat})});if(r.ok){ok++;l[i].cat=cat}else fail++}catch(e){fail++}}try{saveLocal()}catch(e){}msg(ok?"تم تعيين قسم "+cat+" ✅":"⚠️ ما تم - تأكد من صلاحيات الأدمن");render()}
 function purgeProducts(){var l=purgeList();if(!l.length)return;ask("متأكد بدك تحذف "+l.length+" منتج نهائياً من السيرفر؟ (كل منتج بدون قسم من أي محل بينحذف، ولا يمكن التراجع)",async function(){if(!afaqNeedOnline())return;var qs="";try{qs=await adminQS()}catch(e){}var ok=0,fail=0,ids={};for(var i=0;i<l.length;i+=10){await Promise.all(l.slice(i,i+10).map(async function(p){try{var r=await fetch(DB+"/products/"+encodeURIComponent(p.id)+".json"+qs,{method:"DELETE"});if(r.ok){ok++;ids[p.id]=1}else fail++}catch(e){fail++}}))}
 state.products=state.products.filter(function(p){return !ids[p.id]});try{saveLocal()}catch(e){}try{auditDo("حذف جماعي للمنتجات","منتجات بدون قسم","حذف "+ok+" منتج","","تم")}catch(e){}msg("تم حذف "+ok+" منتج"+(fail?" - فشل "+fail+" (تأكد من صلاحيات الأدمن)":""));render()})}
 async function syncFromDB(){if(document.hidden)return;window._fullAt=Date.now();shopCatsSync();catTreeSync();if(state.admin)auditSync();if(_syncBusy){_syncAgain=true;return}_syncBusy=true;try{
