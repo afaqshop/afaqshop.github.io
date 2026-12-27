@@ -1801,7 +1801,7 @@ async function wipeAllOrders(){
       try{var _wr=await fetch(DB+"/ordersWipe.json"+_qs,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({at:Date.now()})});if(!_wr.ok)msg("⚠️ الطلبيات انمسحت من السيرفر، بس علامة المسح ordersWipe ما انحفظت ["+_wr.status+"]")}catch(e){}
       state.orders=[];
       try{localStorage.removeItem("afaq_my_orders");localStorage.setItem("afaq_wipe_seen",String(Date.now()))}catch(e){}
-      var _left="؟";try{var _vr=await fetch(DB+"/orders.json?shallow=true"+(_qs?"&"+_qs.slice(1):""),{cache:"no-store"});var _vd=_vr.ok?await _vr.json():null;_left=_vd&&typeof _vd==="object"?Object.keys(_vd).length:0}catch(e){}saveLocal();render();msg("تم مسح كل الطلبيات ✅ - العمولة المستحقة انحفظت وما انمسحت\nانحذف: "+(window._wipeKeys||[]).join(", ")+"\nضل على السيرفر: "+_left);
+      var _left="؟";try{var _vr=await fetch(DB+"/orders.json?shallow=true"+(_qs?"&"+_qs.slice(1):""),{cache:"no-store"});var _vd=_vr.ok?await _vr.json():null;_left=_vd&&typeof _vd==="object"?Object.keys(_vd).length:0}catch(e){}saveLocal();render();if(_left&&_left!=="0"&&_left!==0){msg("⚠️ انمسحت الطلبيات من الجهاز، بس ضل "+_left+" على السيرفر\nجرّب المسح مرة ثانية.");syncOrdersOnly()}else msg("تم مسح كل الطلبيات ✅ - العمولة المستحقة انحفظت وما انمسحت");
     });
   });
 }
