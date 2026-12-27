@@ -939,7 +939,7 @@ function _afaqAuthFetch(self,a){
 }
 try{if(_afaqF)window.fetch=function(){var u=arguments[0];var _self=this,_args=arguments;var _call=_afaqNeedsAuth(_args)?function(){return _afaqAuthFetch(_self,_args)}:function(){return _afaqF.apply(_self,_args)};return _call().then(function(r){window._afaqNet=true;window._afaqNetAt=Date.now();return r},function(e){try{if(String((u&&u.url)||u).indexOf("firebaseio.com")>=0&&navigator.onLine===false)window._afaqNet=false}catch(_){}throw e})}}catch(e){}
 window._afaqT0=window._afaqT0||Date.now();
-var AFAQ_BUILD="2026-12-27-v224";
+var AFAQ_BUILD="2026-12-27-v225";
 // ===== إجبار تحديث النسخة: امسح كاش Service Worker القديم =====
 try{
   var _storedBuild = localStorage.getItem('afaq_build');
@@ -3538,7 +3538,7 @@ setInterval(function(){
  try{
   var old=document.getElementById('afaqPushBtn');
   var who=(window.state&&state.shop)?['shop',state.shop.id,state.shop.name]:(window.state&&state.driver)?['driver',state.driver.id,state.driver.name]:(window.state&&state.seller)?['seller',state.seller.id,state.seller.name]:(window.state&&state.admin)?['admin',state.admin.id||'admin',state.admin.name||'admin']:(localStorage.getItem('afaq_customer_phone')?['customer',localStorage.getItem('afaq_customer_phone'),localStorage.getItem('afaq_customer_name')||'']:null);
-  if(who&&('Notification' in window)&&Notification.permission==='granted'&&!window.AndroidApp&&!window._afaqPushBusy&&Date.now()-(window._afaqPushTry||0)>15000&&window._afaqPushReg!==who[0]+who[1]){window._afaqPushBusy=1;window._afaqPushTry=Date.now();Promise.resolve(enablePush(who[0],who[1],who[2],true)).then(function(ok){if(ok)window._afaqPushReg=who[0]+who[1]}).catch(function(){}).then(function(){window._afaqPushBusy=0})} if(!who||!('Notification' in window)||Notification.permission!=='default'||window.AndroidApp){if(old)old.remove();return}
+  if(who&&('Notification' in window)&&Notification.permission==='granted'&&!window.AndroidApp&&!window._afaqPushBusy&&Date.now()-(window._afaqPushTry||0)>15000&&window._afaqPushReg!==who[0]+who[1]){window._afaqPushBusy=1;window._afaqPushTry=Date.now();Promise.resolve(enablePush(who[0],who[1],who[2],false)).then(function(ok){if(ok)window._afaqPushReg=who[0]+who[1]}).catch(function(){}).then(function(){window._afaqPushBusy=0})} if(!who||!('Notification' in window)||Notification.permission!=='default'||window.AndroidApp){if(old)old.remove();return}
   if(old)return;
   var b=document.createElement('button');
   b.id='afaqPushBtn';
