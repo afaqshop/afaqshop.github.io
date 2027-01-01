@@ -939,7 +939,7 @@ function _afaqAuthFetch(self,a){
 }
 try{if(_afaqF)window.fetch=function(){var u=arguments[0];var _self=this,_args=arguments;var _call=_afaqNeedsAuth(_args)?function(){return _afaqAuthFetch(_self,_args)}:function(){return _afaqF.apply(_self,_args)};return _call().then(function(r){window._afaqNet=true;window._afaqNetAt=Date.now();return r},function(e){try{if(String((u&&u.url)||u).indexOf("firebaseio.com")>=0&&navigator.onLine===false)window._afaqNet=false}catch(_){}throw e})}}catch(e){}
 window._afaqT0=window._afaqT0||Date.now();
-var AFAQ_BUILD="2026-12-27-v230";
+var AFAQ_BUILD="2026-12-27-v231";
 // ===== إجبار تحديث النسخة: امسح كاش Service Worker القديم =====
 try{
   var _storedBuild = localStorage.getItem('afaq_build');
@@ -3561,6 +3561,8 @@ setInterval(function(){
     if(dis&&Date.now()-dis<30*24*3600*1000)return;
   }catch(e){}
   var deferred=null;
+  var isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(isIOS)setTimeout(showInstallBar,2500);
   window.addEventListener("beforeinstallprompt",function(e){
     e.preventDefault();deferred=e;
     setTimeout(showInstallBar,2500);
@@ -3570,7 +3572,7 @@ setInterval(function(){
     var b=document.getElementById("afaqInstallBar");if(b)b.remove();
   });
   function showInstallBar(){
-    if(!deferred||document.getElementById("afaqInstallBar"))return;
+    if((!deferred&&!isIOS)||document.getElementById("afaqInstallBar"))return;
     var bar=document.createElement("div");bar.id="afaqInstallBar";
     bar.style.cssText="position:fixed;bottom:84px;left:12px;right:12px;z-index:99998;background:#0e7a4d;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px;font-family:inherit";
     bar.innerHTML='<div style="flex:1"><b style="font-size:16px">📲 ثبّت تطبيق آفاق شوب</b><div style="font-size:13px;opacity:.9">على شاشتك الرئيسية، بدون ملفات وبدون حظر</div></div>'
@@ -3579,6 +3581,7 @@ setInterval(function(){
     document.body.appendChild(bar);
     document.getElementById("afaqInstallYes").onclick=function(){
       bar.remove();
+      if(isIOS&&!deferred){showIOSSteps();return;}
       if(!deferred)return;
       deferred.prompt();
       deferred.userChoice.then(function(c){
@@ -3590,6 +3593,25 @@ setInterval(function(){
     document.getElementById("afaqInstallNo").onclick=function(){
       try{localStorage.setItem("afaq_install_dismiss",String(Date.now()))}catch(e){}
       bar.remove();
+    };
+  }
+  function showIOSSteps(){
+    if(document.getElementById("afaqIOSInstall"))return;
+    var ov=document.createElement("div");ov.id="afaqIOSInstall";
+    ov.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999999;display:flex;align-items:flex-end;justify-content:center;font-family:inherit";
+    ov.innerHTML='<div style="background:#fff;color:#111;border-radius:20px 20px 0 0;padding:20px 18px 26px;width:100%;max-width:520px;box-sizing:border-box;direction:rtl">'
+      +'<b style="font-size:18px">📲 تثبيت آفاق شوب على الآيفون</b>'
+      +'<div style="font-size:16px;line-height:2.1;margin-top:10px">'
+      +'1️⃣ اضغط زر <b>المشاركة</b> <span style="font-size:20px">⬆️</span> أسفل شاشة سفاري<br>'
+      +'2️⃣ اختر <b>إضافة إلى الشاشة الرئيسية</b> ➕<br>'
+      +'3️⃣ اضغط <b>إضافة</b> فوق على اليمين</div>'
+      +'<div style="font-size:13px;color:#666;margin-top:6px">إذا فتحت الرابط من غير سفاري، افتحه بسفاري بالأول.</div>'
+      +'<button id="afaqIOSOk" style="width:100%;margin-top:14px;background:#0e7a4d;color:#fff;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit">فهمت ✅</button></div>';
+    document.body.appendChild(ov);
+    ov.onclick=function(e){if(e.target===ov)ov.remove();};
+    document.getElementById("afaqIOSOk").onclick=function(){
+      try{localStorage.setItem("afaq_install_dismiss",String(Date.now()-29*24*3600*1000))}catch(e){}
+      ov.remove();
     };
   }
 })();
