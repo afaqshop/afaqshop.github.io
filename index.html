@@ -110,7 +110,7 @@ body.is-visitor .tabs{display:none}
 .card h3{font-size:16px;color:var(--text);margin-bottom:6px}
 .small{font-size:14px;color:#55677d;line-height:1.6}
 .label{display:block;font-size:14px;font-weight:700;color:#55677d;margin:12px 0 6px}
-.field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font-size:17px;background:var(--surface2);color:var(--text);font-family:inherit;transition:.2s}
+.field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font-size:17px;font-weight:600;background:var(--surface2);color:var(--text);font-family:inherit;transition:.2s}
 .field::placeholder{color:var(--faint)}
 .field:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 textarea.field{min-height:90px;resize:vertical}
@@ -939,7 +939,7 @@ function _afaqAuthFetch(self,a){
 }
 try{if(_afaqF)window.fetch=function(){var u=arguments[0];var _self=this,_args=arguments;var _call=_afaqNeedsAuth(_args)?function(){return _afaqAuthFetch(_self,_args)}:function(){return _afaqF.apply(_self,_args)};return _call().then(function(r){window._afaqNet=true;window._afaqNetAt=Date.now();return r},function(e){try{if(String((u&&u.url)||u).indexOf("firebaseio.com")>=0&&navigator.onLine===false)window._afaqNet=false}catch(_){}throw e})}}catch(e){}
 window._afaqT0=window._afaqT0||Date.now();
-var AFAQ_BUILD="2027-01-01-v234";
+var AFAQ_BUILD="2027-01-01-v235";
 // ===== إجبار تحديث النسخة: امسح كاش Service Worker القديم =====
 try{
   var _storedBuild = localStorage.getItem('afaq_build');
